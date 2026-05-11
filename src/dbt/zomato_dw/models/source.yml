@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: zomato_db
+    database: zomato_db
+    schema: public
+    tables:
+      - name: zomato_raw_data

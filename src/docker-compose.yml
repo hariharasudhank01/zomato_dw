@@ -1,0 +1,37 @@
+services:
+  zomato-db-service:
+    container_name: zomato-postgres
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - zomato-db-volume:/data/postgres
+    ports:
+      - 5432:5432
+    networks:
+      - zomato-db-network
+  pgadmin:
+    container_name: zomato-pgadmin
+    image: dpage/pgadmin4:latest
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PG_ADMIN_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PG_ADMIN_PASSWORD}
+    ports:
+      - 5050:80
+    volumes:
+      - zomato-pgadmin-volume:/var/lib/pgadmin
+    networks:
+      - zomato-db-network
+    depends_on:
+      - zomato-db-service
+  
+volumes:
+  zomato-db-volume:
+  zomato-pgadmin-volume:
+  
+networks:
+  zomato-db-network:
+    

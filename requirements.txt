@@ -1,0 +1,4 @@
+SQLAlchemy=2.0.49
+pandas=3.0.2
+dbt-core=1.11.8
+dbt-postgres=1.10.0

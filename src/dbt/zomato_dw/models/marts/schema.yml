@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_price
+    description: "This table contains the pricing details"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: price_id
+        description: "The primary key for this table"
+        data_type: bigint
+        constraints:
+          - type: not_null
+          - type: primary_key
+      - name: price
+        description: "Price range of the restaurant"
+        data_type: int
+      - name: currency
+        description: "Accepted currency"
+        data_type: varchar(5)
+  - name: dim_cuisines
+    description: "This table contains the cuisine details"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: cuisine_id
+        description: "The primary key for this table"
+        data_type: bigint
+        constraints:
+          - type: not_null
+          - type: primary_key
+        data_tests:
+          - unique
+          - not_null
+      - name: cuisines
+        description: "List of cuisines available in the restaurant"
+        data_type: varchar(50)
+
+  - name: dim_address
+    description: "This table contains address details"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: address_id
+        description: "The primary key for this table"
+        data_type: bigint
+        constraints:
+          - type: not_null
+          - type: primary_key
+        data_tests:
+          - unique
+          - not_null
+      - name: city
+        description: "City name"
+        data_type: varchar(100)
+      - name: address
+        description: "Address of the restaurant"
+        data_type: varchar(250)
+      - name: longitude
+        description: "Longitude"
+        data_type: double precision
+      - name: latitude
+        description: "Latitude"
+        data_type: double precision
+
+  - name: dim_restaurant
+    description: "This table contains the restaurant details"
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: rest_id
+        description: "The primary key for this table"
+        data_type: bigint
+        constraints:
+          - type: not_null
+          - type: primary_key
+        data_tests:
+          - unique
+          - not_null
+      - name: rest_name
+        description: "Restaurant name"
+        data_type: varchar(100)
+      - name: has_online_delivery
+        description: "Does the Restaurant has online delivery"
+        data_type: boolean
+      - name: has_table_booking
+        description: "Does the Restaurant has table booking"
+        data_type: boolean
+      - name: is_delivering_now
+        description: "Does the restaurant actively delivering food"
+        data_type: boolean

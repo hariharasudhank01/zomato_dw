@@ -1,0 +1,8 @@
+data/
+src/utils/__pycache__
+src/utils/startup.sh
+.git
+.DS_Store
+zomato-env/
+logs/
+

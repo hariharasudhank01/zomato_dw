@@ -1,0 +1,10 @@
+
+target/
+dbt_packages/
+logs/
+tests/.gitkeep
+snapshots/.gitkeep
+seeds/.gitkeep
+macros/.gitkeep
+analyses/.gitkeep
+.user.yml
